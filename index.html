@@ -262,6 +262,77 @@ body.maya-open{overflow:hidden}
   }
 </style>
 
+
+<style id="podvel-native-video-control-behaviour">
+.video-card video,.compare-card video,.trailer-card video{
+  color-scheme:dark;
+  accent-color:#fff;
+}
+.video-card video::-webkit-media-controls,
+.compare-card video::-webkit-media-controls,
+.trailer-card video::-webkit-media-controls{color-scheme:dark}
+.video-card video::-webkit-media-controls-panel,
+.compare-card video::-webkit-media-controls-panel,
+.trailer-card video::-webkit-media-controls-panel{color-scheme:dark}
+.video-card video::-webkit-media-controls-play-button,
+.video-card video::-webkit-media-controls-mute-button,
+.video-card video::-webkit-media-controls-volume-slider,
+.video-card video::-webkit-media-controls-timeline,
+.compare-card video::-webkit-media-controls-play-button,
+.compare-card video::-webkit-media-controls-mute-button,
+.compare-card video::-webkit-media-controls-volume-slider,
+.compare-card video::-webkit-media-controls-timeline,
+.trailer-card video::-webkit-media-controls-play-button,
+.trailer-card video::-webkit-media-controls-mute-button,
+.trailer-card video::-webkit-media-controls-volume-slider,
+.trailer-card video::-webkit-media-controls-timeline{filter:brightness(0) invert(1)!important}
+.video-card video::-webkit-media-controls-current-time-display,
+.video-card video::-webkit-media-controls-time-remaining-display,
+.compare-card video::-webkit-media-controls-current-time-display,
+.compare-card video::-webkit-media-controls-time-remaining-display,
+.trailer-card video::-webkit-media-controls-current-time-display,
+.trailer-card video::-webkit-media-controls-time-remaining-display{color:#fff!important}
+</style>
+
+
+<style id="podvel-native-controls-auto-hide">
+/* Native controls keep their original browser appearance and white theme.
+   Desktop visibility is managed by pointer enter/leave on the player card. */
+.video-card video,.compare-card video,.trailer-card video{color-scheme:dark;accent-color:#fff}
+.video-card video::-webkit-media-controls-panel,
+.compare-card video::-webkit-media-controls-panel,
+.trailer-card video::-webkit-media-controls-panel{opacity:1!important}
+.video-card video::-webkit-media-controls-play-button,
+.video-card video::-webkit-media-controls-mute-button,
+.video-card video::-webkit-media-controls-fullscreen-button,
+.compare-card video::-webkit-media-controls-play-button,
+.compare-card video::-webkit-media-controls-mute-button,
+.compare-card video::-webkit-media-controls-fullscreen-button,
+.trailer-card video::-webkit-media-controls-play-button,
+.trailer-card video::-webkit-media-controls-mute-button,
+.trailer-card video::-webkit-media-controls-fullscreen-button{filter:brightness(0) invert(1)!important;opacity:1!important}
+.video-card video::-webkit-media-controls-timeline,
+.video-card video::-webkit-media-controls-volume-slider,
+.compare-card video::-webkit-media-controls-timeline,
+.compare-card video::-webkit-media-controls-volume-slider,
+.trailer-card video::-webkit-media-controls-timeline,
+.trailer-card video::-webkit-media-controls-volume-slider{color-scheme:dark;opacity:1!important}
+.video-card video,.compare-card video,.trailer-card video{-webkit-touch-callout:none}
+</style>
+
+
+<style id="podvel-on-demand-video-loading">
+.video-card.video-buffering:after,
+.compare-card.video-buffering:after,
+.trailer-card.video-buffering:after{
+  content:"Loading video…";
+  position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);
+  padding:7px 10px;border-radius:4px;background:rgba(10,15,24,.72);
+  color:#fff;font:600 11px var(--sans);pointer-events:none;
+}
+.video-card:has(video),.compare-card:has(video),.trailer-card:has(video){background:#0b1019}
+</style>
+
 </head><body>
 <header class="topbar"><a class="brand" href="#home">PODVEL<span>.</span></a><nav id="nav"><a href="#work">Work</a><a href="#services">Services</a><a href="#workflow">Workflow</a><a href="#ugc">UGC</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="#contact">Let's talk ↗</a><button id="themeToggle" class="theme-toggle" aria-label="Switch to light mode">☼</button><button id="menuToggle" aria-label="Menu">☰</button></header>
 <main>
@@ -314,59 +385,105 @@ body.maya-open{overflow:hidden}
 const projects={shorts:["assets/videos/reel%201.mp4", "assets/videos/reel%202.mp4", "assets/videos/reel%203.mp4", "assets/videos/reel%204.mp4"],podcast:["assets/videos/podcast%20trailer%201.mp4", "assets/videos/podcast%20trailer%202.mp4"],repurpose:[{"label": "BEFORE", "video": "assets/videos/podcast%20before.mp4"}, {"label": "AFTER", "video": "assets/videos/podcast%20after.mp4"}],clients:[["AI Ankit", "assets/images/ai%20ankit.jpg"], ["Gen She", "assets/images/gen%20she.jpg"], ["Sushasan Podcast", "assets/images/sushasan.jpg"], ["TIGP", "assets/images/tigp.jpg"], ["The Bookholics", "assets/images/bookholics.jpg"], ["The Daily Lawyer", "assets/images/the%20daily%20lawyer.jpg"], ["The Neon Show", "assets/images/neon%20show.jpg"]]};
 (function(){
 const $=id=>document.getElementById(id);
-const posterCache=new Map();
-function makePoster(url){
-  if(posterCache.has(url))return posterCache.get(url);
-  const promise=new Promise(resolve=>{
-    const source=document.createElement('video');let finished=false,timeout;
-    const done=value=>{if(finished)return;finished=true;clearTimeout(timeout);source.pause();source.removeAttribute('src');source.load();resolve(value)};
-    const capture=()=>{
-      if(finished||!source.videoWidth||!source.videoHeight)return;
-      try{const canvas=document.createElement('canvas');canvas.width=source.videoWidth;canvas.height=source.videoHeight;const ctx=canvas.getContext('2d');ctx.drawImage(source,0,0,canvas.width,canvas.height);done(canvas.toDataURL('image/jpeg',0.9))}catch(e){done('')}
-    };
-    timeout=setTimeout(()=>done(''),15000);
-    source.muted=true;source.playsInline=true;source.preload='auto';
-    source.addEventListener('loadeddata',()=>{
-      // Capture the actual opening frame, not a later darkened/seeked frame.
-      if(source.currentTime>0.1){try{source.currentTime=0.05}catch(e){capture()}}else capture();
-    },{once:true});
-    source.addEventListener('seeked',capture,{once:true});
-    source.addEventListener('error',()=>done(''),{once:true});
-    source.src=url;source.load();
-  });
-  posterCache.set(url,promise);return promise;
-}
-function applyPoster(element,url){
-  element.classList.add('poster-loading');
-  makePoster(url).then(poster=>{
-    element.classList.remove('poster-loading');
-    if(poster){element.style.backgroundImage=`url("${poster}")`;element.style.backgroundSize='cover';element.style.backgroundPosition='center'}
-    else element.classList.add('poster-fallback');
-  });
-}
+document.addEventListener('contextmenu',e=>{
+  if(e.target && e.target.matches('video')) e.preventDefault();
+});
 function preview(item,label,url){
-  const b=document.createElement('button');b.type='button';b.className='video-preview';b.setAttribute('aria-label','Play '+(item.title||label||'video'));
-  if(url){
-    const frame=document.createElement('video');frame.className='preview-frame';frame.src=url;frame.muted=true;frame.defaultMuted=true;frame.playsInline=true;frame.preload='auto';frame.setAttribute('aria-hidden','true');
-    frame.addEventListener('loadeddata',()=>{frame.pause();try{frame.currentTime=0.01}catch(e){}},{once:true});
-    b.append(frame);
+  // Intentionally do not attach an MP4 source to preview cards.
+  // This keeps the page's initial load free of video requests.
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='video-preview poster-fallback';
+  b.setAttribute('aria-label','Play '+(item.title||label||'video'));
+  const p=document.createElement('span');
+  p.className='preview-play';
+  p.textContent='▶';
+  b.append(p);
+  return b;
+}
+let activeVideo=null;
+function pauseOtherVideos(current){
+  document.querySelectorAll('.video-card video,.compare-card video,.trailer-card video').forEach(other=>{
+    if(other!==current){
+      other.pause();
+      other.preload='none';
+    }
+  });
+  activeVideo=current;
+}
+function bindNativeControlHover(card,video){
+  // Touch devices have no reliable hover state, so keep native controls available there.
+  if(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    video.controls=true;
+    video.setAttribute('controls','');
+    card.addEventListener('pointerenter',()=>{
+      video.controls=true;
+      video.setAttribute('controls','');
+    });
+    card.addEventListener('pointerleave',()=>{
+      video.controls=false;
+      video.removeAttribute('controls');
+    });
+  }else{
+    video.controls=true;
+    video.setAttribute('controls','');
   }
-  const p=document.createElement('span');p.className='preview-play';p.textContent='▶';b.append(p);return b;
 }
 function createPlayer(url,poster,autoplay=false){
-  const v=document.createElement('video');v.src=url;v.playsInline=true;v.preload='auto';v.loop=true;v.controls=true;v.setAttribute('controls','');v.setAttribute('controlsList','nodownload');v.style.opacity='1';v.style.filter='none';
+  const v=document.createElement('video');
+  v.playsInline=true;
+  v.preload='none';
+  v.loop=true;
+  v.controls=true;
+  v.setAttribute('controls','');
+  v.setAttribute('controlsList','nodownload');
+  v.style.opacity='1';
+  v.style.filter='none';
+  v.setAttribute('aria-label','Video player');
+  v.dataset.videoSrc=url;
   if(poster)v.poster=poster;
-  if(autoplay){v.muted=true;v.autoplay=true;v.setAttribute('muted','');v.setAttribute('autoplay','');v.setAttribute('aria-label','Muted autoplay short-form video');}
+
+  v.addEventListener('play',()=>{
+    pauseOtherVideos(v);
+    v.preload='auto';
+  });
+  v.addEventListener('pause',()=>{
+    if(activeVideo===v)activeVideo=null;
+    v.preload='none';
+  });
+  v.addEventListener('waiting',()=>v.closest('.video-card,.compare-card,.trailer-card')?.classList.add('video-buffering'));
+  v.addEventListener('playing',()=>v.closest('.video-card,.compare-card,.trailer-card')?.classList.remove('video-buffering'));
+  v.addEventListener('canplay',()=>v.closest('.video-card,.compare-card,.trailer-card')?.classList.remove('video-buffering'));
   return v;
+}
+function activatePlayer(v){
+  // Only the selected player receives an MP4 URL and starts a network request.
+  if(!v.src){
+    v.preload='auto';
+    v.src=v.dataset.videoSrc;
+    v.load();
+  }
+  const p=v.play();
+  if(p&&p.catch)p.catch(()=>{});
 }
 function videoCard(item,label,autoplay=false){
   const c=document.createElement('article');c.className='video-card';
   if(autoplay){
-    const v=createPlayer(item.video,'',true);c.append(v);
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:0.2});observer.observe(c);
+    const v=createPlayer(item.video,'',true);
+    c.append(v);bindNativeControlHover(c,v);
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting)activatePlayer(v);
+      else v.pause();
+    }),{threshold:0.2});
+    observer.observe(c);
   }else{
     const b=preview(item,label,item.video);
-    b.addEventListener('click',()=>{const v=createPlayer(item.video,'',false);c.replaceChildren(v);const p=v.play();if(p&&p.catch)p.catch(()=>{});});
+    b.addEventListener('click',()=>{
+      const v=createPlayer(item.video,'',false);
+      c.replaceChildren(v);
+      bindNativeControlHover(c,v);
+      activatePlayer(v);
+    });
     c.append(b);
   }
   return c;
@@ -382,7 +499,7 @@ projects.podcast.forEach((x,i)=>{const card=videoCard({title:'Podcast trailer '+
 projects.repurpose.forEach(x=>{
   const c=document.createElement('article');c.className='compare-card';
   const l=document.createElement('span');l.className='compare-label '+x.label.toLowerCase();l.textContent=x.label;
-  const b=preview({title:''},'',x.video);b.addEventListener('click',()=>{const v=createPlayer(x.video,'',false);c.replaceChildren(l,v);const p=v.play();if(p&&p.catch)p.catch(()=>{});});
+  const b=preview({title:''},'',x.video);b.addEventListener('click',()=>{const v=createPlayer(x.video,'',false);c.replaceChildren(l,v);bindNativeControlHover(c,v);activatePlayer(v);});
   c.append(l,b);$('repurposeGrid').append(c);
 });
 projects.clients.forEach(x=>{const c=document.createElement('div');c.className='client-logo';const im=document.createElement('img');im.src=x[1];im.alt=x[0];im.loading='lazy';const n=document.createElement('span');n.textContent=x[0];c.append(im,n);$('clientsGrid').append(c)});
