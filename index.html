@@ -388,13 +388,35 @@ const $=id=>document.getElementById(id);
 document.addEventListener('contextmenu',e=>{
   if(e.target && e.target.matches('video')) e.preventDefault();
 });
+function thumbnailCandidates(videoUrl){
+  const raw=(videoUrl||'').split('/').pop().split('?')[0];
+  let name=raw;
+  try{name=decodeURIComponent(raw)}catch(e){}
+  name=name.replace(/\.mp4$/i,'');
+  const file=encodeURIComponent(name)+'.jpg';
+  // Support both common folder spellings while keeping the original video basename.
+  return ['assets/thumbnail/'+file,'assets/thumbnails/'+file];
+}
 function preview(item,label,url){
-  // Intentionally do not attach an MP4 source to preview cards.
-  // This keeps the page's initial load free of video requests.
+  // Only a small JPG is requested for the card. No hidden MP4 preview is created.
   const b=document.createElement('button');
   b.type='button';
   b.className='video-preview poster-fallback';
   b.setAttribute('aria-label','Play '+(item.title||label||'video'));
+  const candidates=thumbnailCandidates(url);
+  const img=document.createElement('img');
+  img.className='preview-frame';
+  img.alt='';
+  img.loading='lazy';
+  img.decoding='async';
+  let candidateIndex=0;
+  img.onerror=()=>{
+    candidateIndex++;
+    if(candidateIndex<candidates.length) img.src=candidates[candidateIndex];
+    else img.remove();
+  };
+  img.src=candidates[candidateIndex];
+  b.append(img);
   const p=document.createElement('span');
   p.className='preview-play';
   p.textContent='▶';
@@ -405,6 +427,8 @@ let activeVideo=null;
 function pauseOtherVideos(current){
   document.querySelectorAll('.video-card video,.compare-card video,.trailer-card video').forEach(other=>{
     if(other!==current){
+      // Pause the previous player, but KEEP its source and current frame.
+      // Removing src here was causing the old card to become a blank video.
       other.pause();
       other.preload='none';
     }
@@ -412,7 +436,6 @@ function pauseOtherVideos(current){
   activeVideo=current;
 }
 function bindNativeControlHover(card,video){
-  // Touch devices have no reliable hover state, so keep native controls available there.
   if(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
     video.controls=true;
     video.setAttribute('controls','');
@@ -441,26 +464,81 @@ function createPlayer(url,poster,autoplay=false){
   v.style.filter='none';
   v.setAttribute('aria-label','Video player');
   v.dataset.videoSrc=url;
-  if(poster)v.poster=poster;
+  v.dataset.loaded='0';
+  if(poster){
+    v.poster=poster;
+  }else{
+    const posterCandidates=thumbnailCandidates(url);
+    if(posterCandidates.length)v.poster=posterCandidates[0];
+  }
+
+  let retryCount=0;
+  let retryTimer=null;
+  let lastProgress=0;
+  const retryDelays=[1800,4000,8000];
+
+  function clearRetry(){if(retryTimer){clearTimeout(retryTimer);retryTimer=null;}}
+  function retryPlayback(){
+    if(activeVideo!==v || v.paused || retryTimer || retryCount>=retryDelays.length)return;
+    const resumeAt=Number.isFinite(v.currentTime)?v.currentTime:0;
+    const delay=retryDelays[retryCount++];
+    retryTimer=setTimeout(()=>{
+      retryTimer=null;
+      if(activeVideo!==v || v.paused)return;
+      // Reload only the currently selected video, then resume near its last position.
+      v.pause();
+      v.removeAttribute('src');
+      v.load();
+      v.src=v.dataset.videoSrc;
+      v.dataset.loaded='1';
+      v.load();
+      const resume=()=>{
+        v.removeEventListener('loadedmetadata',resume);
+        try{if(resumeAt>0 && Number.isFinite(v.duration))v.currentTime=Math.min(resumeAt,Math.max(0,v.duration-0.25));}catch(e){}
+        v.play().catch(()=>{});
+      };
+      v.addEventListener('loadedmetadata',resume,{once:true});
+    },delay);
+  }
 
   v.addEventListener('play',()=>{
     pauseOtherVideos(v);
     v.preload='auto';
+    if(v.dataset.loaded!=='1'){
+      v.src=v.dataset.videoSrc;
+      v.dataset.loaded='1';
+      v.load();
+    }
   });
   v.addEventListener('pause',()=>{
+    clearRetry();
     if(activeVideo===v)activeVideo=null;
     v.preload='none';
   });
-  v.addEventListener('waiting',()=>v.closest('.video-card,.compare-card,.trailer-card')?.classList.add('video-buffering'));
-  v.addEventListener('playing',()=>v.closest('.video-card,.compare-card,.trailer-card')?.classList.remove('video-buffering'));
+  v.addEventListener('progress',()=>{
+    if(v.buffered.length){
+      const end=v.buffered.end(v.buffered.length-1);
+      if(end>lastProgress+0.25){lastProgress=end;retryCount=0;clearRetry();}
+    }
+  });
+  v.addEventListener('waiting',()=>{
+    v.closest('.video-card,.compare-card,.trailer-card')?.classList.add('video-buffering');
+    retryPlayback();
+  });
+  v.addEventListener('stalled',retryPlayback);
+  v.addEventListener('error',retryPlayback);
+  v.addEventListener('playing',()=>{
+    clearRetry();
+    v.closest('.video-card,.compare-card,.trailer-card')?.classList.remove('video-buffering');
+  });
   v.addEventListener('canplay',()=>v.closest('.video-card,.compare-card,.trailer-card')?.classList.remove('video-buffering'));
   return v;
 }
 function activatePlayer(v){
-  // Only the selected player receives an MP4 URL and starts a network request.
-  if(!v.src){
-    v.preload='auto';
+  // Only this selected player receives its MP4 URL.
+  if(v.dataset.loaded!=='1'){
     v.src=v.dataset.videoSrc;
+    v.dataset.loaded='1';
     v.load();
   }
   const p=v.play();
