@@ -262,62 +262,6 @@ body.maya-open{overflow:hidden}
   }
 </style>
 
-
-<style id="podvel-native-video-control-behaviour">
-.video-card video,.compare-card video,.trailer-card video{
-  color-scheme:dark;
-  accent-color:#fff;
-}
-.video-card video::-webkit-media-controls,
-.compare-card video::-webkit-media-controls,
-.trailer-card video::-webkit-media-controls{color-scheme:dark}
-.video-card video::-webkit-media-controls-panel,
-.compare-card video::-webkit-media-controls-panel,
-.trailer-card video::-webkit-media-controls-panel{color-scheme:dark}
-.video-card video::-webkit-media-controls-play-button,
-.video-card video::-webkit-media-controls-mute-button,
-.video-card video::-webkit-media-controls-volume-slider,
-.video-card video::-webkit-media-controls-timeline,
-.compare-card video::-webkit-media-controls-play-button,
-.compare-card video::-webkit-media-controls-mute-button,
-.compare-card video::-webkit-media-controls-volume-slider,
-.compare-card video::-webkit-media-controls-timeline,
-.trailer-card video::-webkit-media-controls-play-button,
-.trailer-card video::-webkit-media-controls-mute-button,
-.trailer-card video::-webkit-media-controls-volume-slider,
-.trailer-card video::-webkit-media-controls-timeline{filter:brightness(0) invert(1)!important}
-.video-card video::-webkit-media-controls-current-time-display,
-.video-card video::-webkit-media-controls-time-remaining-display,
-.compare-card video::-webkit-media-controls-current-time-display,
-.compare-card video::-webkit-media-controls-time-remaining-display,
-.trailer-card video::-webkit-media-controls-current-time-display,
-.trailer-card video::-webkit-media-controls-time-remaining-display{color:#fff!important}
-</style>
-
-
-<style id="podvel-native-controls-auto-hide">
-/* Preserve native browser controls and their white styling.
-   Hide the whole control panel at rest, reveal it on hover/focus. */
-.video-card video::-webkit-media-controls-panel,
-.compare-card video::-webkit-media-controls-panel,
-.trailer-card video::-webkit-media-controls-panel {
-  opacity:0!important;
-  transition:opacity .18s ease!important;
-}
-.video-card video:hover::-webkit-media-controls-panel,
-.compare-card video:hover::-webkit-media-controls-panel,
-.trailer-card video:hover::-webkit-media-controls-panel,
-.video-card video:focus::-webkit-media-controls-panel,
-.compare-card video:focus::-webkit-media-controls-panel,
-.trailer-card video:focus::-webkit-media-controls-panel {
-  opacity:1!important;
-}
-/* Keep the native controls white. */
-.video-card video,.compare-card video,.trailer-card video{color-scheme:dark;accent-color:#fff}
-/* Reduce casual save options; this is deterrence, not DRM. */
-.video-card video,.compare-card video,.trailer-card video{-webkit-touch-callout:none}
-</style>
-
 </head><body>
 <header class="topbar"><a class="brand" href="#home">PODVEL<span>.</span></a><nav id="nav"><a href="#work">Work</a><a href="#services">Services</a><a href="#workflow">Workflow</a><a href="#ugc">UGC</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="#contact">Let's talk ↗</a><button id="themeToggle" class="theme-toggle" aria-label="Switch to light mode">☼</button><button id="menuToggle" aria-label="Menu">☰</button></header>
 <main>
@@ -370,9 +314,6 @@ body.maya-open{overflow:hidden}
 const projects={shorts:["assets/videos/reel%201.mp4", "assets/videos/reel%202.mp4", "assets/videos/reel%203.mp4", "assets/videos/reel%204.mp4"],podcast:["assets/videos/podcast%20trailer%201.mp4", "assets/videos/podcast%20trailer%202.mp4"],repurpose:[{"label": "BEFORE", "video": "assets/videos/podcast%20before.mp4"}, {"label": "AFTER", "video": "assets/videos/podcast%20after.mp4"}],clients:[["AI Ankit", "assets/images/ai%20ankit.jpg"], ["Gen She", "assets/images/gen%20she.jpg"], ["Sushasan Podcast", "assets/images/sushasan.jpg"], ["TIGP", "assets/images/tigp.jpg"], ["The Bookholics", "assets/images/bookholics.jpg"], ["The Daily Lawyer", "assets/images/the%20daily%20lawyer.jpg"], ["The Neon Show", "assets/images/neon%20show.jpg"]]};
 (function(){
 const $=id=>document.getElementById(id);
-document.addEventListener('contextmenu',e=>{
-  if(e.target && e.target.matches('video')) e.preventDefault();
-});
 const posterCache=new Map();
 function makePoster(url){
   if(posterCache.has(url))return posterCache.get(url);
@@ -412,22 +353,10 @@ function preview(item,label,url){
   }
   const p=document.createElement('span');p.className='preview-play';p.textContent='▶';b.append(p);return b;
 }
-let activeVideo=null;
-function pauseOtherVideos(current){
-  document.querySelectorAll('.video-card video,.compare-card video,.trailer-card video').forEach(other=>{
-    if(other!==current && !other.classList.contains('preview-frame')){
-      other.pause();
-      other.preload='none';
-    }
-  });
-  activeVideo=current;
-}
 function createPlayer(url,poster,autoplay=false){
-  const v=document.createElement('video');v.src=url;v.playsInline=true;v.preload='none';v.loop=true;v.controls=true;v.setAttribute('controls','');v.setAttribute('controlsList','nodownload');v.style.opacity='1';v.style.filter='none';v.setAttribute('aria-label','Video player');
+  const v=document.createElement('video');v.src=url;v.playsInline=true;v.preload='auto';v.loop=true;v.controls=true;v.setAttribute('controls','');v.setAttribute('controlsList','nodownload');v.style.opacity='1';v.style.filter='none';
   if(poster)v.poster=poster;
-  v.addEventListener('play',()=>{pauseOtherVideos(v);v.preload='auto';});
-  v.addEventListener('pause',()=>{if(activeVideo===v)activeVideo=null;v.preload='none';});
-  if(autoplay){v.muted=true;v.autoplay=true;v.setAttribute('muted','');v.setAttribute('autoplay','');v.setAttribute('aria-label','Muted autoplay short-form video');v.preload='auto';}
+  if(autoplay){v.muted=true;v.autoplay=true;v.setAttribute('muted','');v.setAttribute('autoplay','');v.setAttribute('aria-label','Muted autoplay short-form video');}
   return v;
 }
 function videoCard(item,label,autoplay=false){
