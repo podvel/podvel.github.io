@@ -55,8 +55,6 @@ html[data-theme="light"]{--bg:#f4f5f7;--surface:#fff;--surface2:#e9edf2;--text:#
 body.maya-open{overflow:hidden}
 .maya-backdrop{position:fixed;inset:0;z-index:80;background:transparent;display:none;touch-action:none}
 .maya-backdrop.open{display:block}
-.maya-panel{position:fixed;right:24px;bottom:94px;z-index:81;width:min(410px,calc(100vw - 28px));height:min(560px,calc(100dvh - 110px));background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 65px #0008;display:none;flex-direction:column;overflow:hidden;color:var(--text)}
-.maya-panel.open{display:flex;animation:mayaIn .22s ease-out}@keyframes mayaIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .maya-head{flex:0 0 auto;padding:12px 14px;display:flex;align-items:center;gap:10px;background:var(--surface2);border-bottom:1px solid var(--line)}
 .maya-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:12px;background:#fff0e9;display:grid;place-items:center;font-size:19px;animation:mayaBob 3s ease-in-out infinite}
 .maya-head-copy{flex:1;min-width:0}.maya-head-copy strong{display:block;font:800 13px var(--display)}.maya-head-copy small{font-size:9px;color:var(--muted)}.maya-online{display:inline-block;width:6px;height:6px;background:#54c98b;border-radius:50%;margin-right:5px}
@@ -334,52 +332,50 @@ body.maya-open{overflow:hidden}
 </style>
 
   <link rel="icon" type="image/png" href="/favicon.png">
+<style id="podvel-qa">
+.hero .hero-tagline{font:700 clamp(21px,3vw,32px)/1.25 var(--display);margin:12px auto;max-width:30em;text-align:center;text-wrap:balance}
+.tech-section .tool-chip{transition:scale .2s ease,border-color .2s,box-shadow .2s}
+.tech-section .tool-chip:hover{scale:1.14;border-color:var(--accent)!important;box-shadow:0 10px 30px var(--soft);position:relative;z-index:2}
+.trust .clients{display:flex;gap:10px;margin:34px 0 0;overflow-x:auto;padding:16px 10px}
+.trust .client-logo{flex:1 0 108px}
+.trust .client-logo{min-height:150px;border-radius:18px;gap:14px;text-decoration:none;transition:scale .2s ease,border-color .2s,box-shadow .2s}
+.trust .client-logo img{width:72px;height:72px;max-height:none;object-fit:cover;border-radius:50%}
+.trust .client-logo span{font-size:12px;color:var(--text)}
+.trust .client-logo:hover{scale:1.08;border-color:var(--accent);box-shadow:0 14px 34px var(--soft)}
+.client-more svg{width:72px;height:72px;padding:16px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
+.client-logo span{text-align:center}
+@media(max-width:700px){.trust .client-logo{min-height:130px}}
+
+html{color-scheme:dark;scrollbar-color:var(--line) var(--bg)}
+html[data-theme="light"]{color-scheme:light}
+</style>
 </head><body>
 <header class="topbar"><a class="brand" href="#home">PODVEL<span>.</span></a><nav id="nav"><a href="#work">Work</a><a href="#services">Services</a><a href="#workflow">Workflow</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="#contact">Let's talk ↗</a><button id="themeToggle" class="theme-toggle" aria-label="Switch to light mode">☼</button><button id="menuToggle" aria-label="Menu">☰</button></header>
 <main>
 <section class="section hero hero-centered" id="home">
 <div class="hero-intro">
 <h1><span style="color:var(--text)">At </span><em>Podvel,</em></h1>
+<p class="hero-tagline">your podcast gets edited and turned into clips.</p>
 
-<p class="lead">We provide video post-production for creators, channels and brands. From raw footage to the final cut, we take care of the editing, pacing and finishing, so your videos are ready to publish.</p>
-<div class="actions"><a class="button" href="#work">Explore our work ↘</a><a class="button secondary" href="#contact">Work with us ↗</a></div>
+<p class="lead">Full episodes, reels and trailers, from raw recording to upload-ready files.</p>
+<div class="actions"><a class="button" href="#work">Watch podcast edits ↘</a><a class="button secondary" href="#contact">Work with me ↗</a></div>
 </div>
 </section>
 <section class="section trust"><small>GOOD WORK TRAVELS</small><h2>Trusted by <span>creators &amp; brands.</span></h2><div class="clients" id="clientsGrid"></div></section>
-<section class="section services" id="services"><div class="heading"><div><small>WHAT I DO</small><h2>Creator work &amp; <em>editing.</em></h2></div><p>We create original content and provide editing support to creators, channels and brands.</p></div><div class="service-grid"><article class="reveal"><div class="service-icon">⌁</div><h3>Tech Content</h3><p>Gadgets, tech, apps and tools shared through practical creator-led videos.</p></article><article class="reveal"><div class="service-icon">◉</div><h3>UGC Videos</h3><p>Concept, setup, recording and editing handled by our team from start to finish.</p></article><article class="reveal"><div class="service-icon">▣</div><h3>Podcast Editing</h3><p>Full podcast edits, highlights, clips and trailers for creators and shows.</p></article><article class="reveal"><div class="service-icon">▶</div><h3>YouTube &amp; Mini TV Shows</h3><p>Long-form videos, episodic formats and mini-show edits.</p></article><article class="reveal"><div class="service-icon">✳</div><h3>Reels &amp; TikTok</h3><p>Short-form edits for Instagram, TikTok and other social platforms.</p></article></div></section>
-<section class="section" id="work"><div class="heading"><div><small>SELECTED WORK</small><h2>Made to <em>connect.</em></h2></div><p>A selection of short-form edits and podcast post-production work.</p></div><div class="work-block"><div class="rowhead"><h3>Short-form Videos</h3><small>VIDEO EDITS</small></div><p class="desc">A few vertical edits across different styles and formats.</p><div class="video-grid" id="shortsGrid"></div></div><section class="section story"><div class="heading"><div><small>NOT JUST EDITING</small><h2>Every cut has a <em>reason.</em></h2></div></div>
-<div class="story-layout">
-<p class="story-copy">Good post-production is more than transitions and effects. It’s about finding the <strong>story inside the footage</strong>, knowing what to keep, what to remove, and how to make every moment feel intentional. Whether we’re creating tech content or editing for a client, we focus on the same things: a clear idea, strong pacing and a story that feels worth watching.</p>
-</div></section>
-<div class="work-block"><div class="rowhead"><h3>Podcast Repurposing</h3><small>BEFORE / AFTER</small></div><p class="desc">See how a long-form podcast moment can be reshaped into a focused short-form clip.</p><div class="compare-grid" id="repurposeGrid"></div></div><div class="work-block trailer-work"><div class="rowhead"><h3>Podcast Trailers</h3><small>HIGHLIGHTS &amp; PROMOS</small></div><p class="desc">A couple of podcast trailers edited to build interest and bring the conversation to life.</p><div class="trailer-grid" id="podcastTrailersGrid"></div></div><div class="video-grid trailer-shorts-grid" id="trailerShortsGrid" aria-label="More short-form videos"></div><section class="section tech-section" id="workflow"><div class="heading"><div><small>ALWAYS EXPLORING</small><h2>Better tools. <em>Better workflow.</em></h2></div></div><p class="tech-intro">New tools and ideas show up every day. We keep exploring, testing and using the ones that genuinely improve the creative process, so we can deliver thoughtful, high-quality work in less time without cutting corners.</p><div class="tool-cloud" aria-label="Tools in our workflow"><div class="tool-chip"><span class="tool-mark">✳</span>Claude</div><div class="tool-chip"><span class="tool-mark">✦</span>Gemini</div><div class="tool-chip"><span class="tool-mark">◎</span>ChatGPT</div><div class="tool-chip"><span class="tool-mark">◈</span>Runway</div><div class="tool-chip"><span class="tool-mark">✧</span>ElevenLabs</div><div class="tool-chip"><span class="tool-mark">Pr</span>Premiere Pro</div><div class="tool-chip"><span class="tool-mark">Ae</span>After Effects</div></div></section>
-</section>
 <section class="section testimonials"><small>CLIENT FEEDBACK</small><h2>Client <em>feedback.</em></h2><div class="quotes"><blockquote><b>“</b><p>Suraj is an exceptional video editor, always incredibly responsive and accommodating even with last-minute requests, consistently delivering high-quality work exactly as envisioned. I am so grateful to have him producing our Gen She Podcast.</p><footer>Avni Barman<span>Founder of Gen She</span></footer></blockquote><blockquote><b>“</b><p>Suraj is the most hardworking editor I have worked with. Super cooperative and polite. He has never sacrificed the quality in any video. Happy working with him.</p><footer>Vansh Gujral<span>Content Strategist at TRS Clips</span></footer></blockquote></div></section>
-<section class="section about" id="about"><div class="about-copy"><small>ABOUT ME</small><h2>Behind the <em>camera &amp; edits.</em></h2><img class="about-avatar" src="assets/images/my%20face.png" alt="Suraj" loading="lazy"><p class="intro"><strong style="font-weight:800">Suraj Badgujar</strong></p><p>I edit videos, clean up podcasts and make tech and UGC content. I take messy raw footage and figure out what the story actually is. I also try new tools and random ideas. Some work, some go straight to the bin. I handle the whole thing, from planning and shooting to the final edit. The goal is simple: people should want to keep watching.</p></div></section>
-<section class="section contact" id="contact"><small>HAVE A PROJECT IN MIND?</small><h2>Let's make something <em>worth watching.</em></h2><p class="contact-copy">Need a team for your podcast, YouTube channel, mini show, Instagram Reels or TikTok? Let's talk.</p><div class="contact-actions"><a class="button" href="mailto:surajbgujar@gmail.com">Email us ↗</a><a class="button secondary" href="https://wa.me/918779080800" target="_blank" rel="noopener">WhatsApp ↗</a><a class="button secondary" href="https://www.linkedin.com/in/surajbgujar/" target="_blank" rel="noopener">LinkedIn ↗</a></div><p class="contact-email">Or write directly to <a href="mailto:surajbgujar@gmail.com">surajbgujar@gmail.com</a></p><p class="contact-phone">WhatsApp: <a href="https://wa.me/918779080800">+91 87790 80800</a></p></section></main><footer class="footer"><a class="brand" href="#home">PODVEL<span>.</span></a><span>© <i id="year"></i> Podvel. All rights reserved.</span><a href="#home">Back to top ↑</a></footer>
-
-<div class="maya-backdrop" id="mayaBackdrop" aria-hidden="true"></div>
-<button class="maya-launcher" id="mayaLauncher" type="button" aria-label="Meet Maya, website assistant" aria-expanded="false"><span class="maya-face"><i></i><b></b></span><span class="maya-spark">✦</span><span class="maya-launcher-name">Maya</span></button>
-<section class="maya-panel" id="mayaPanel" aria-label="Maya website assistant" aria-hidden="true">
-  <header class="maya-head"><div class="maya-avatar">🌸</div><div class="maya-head-copy"><strong>Maya</strong><small><span class="maya-online"></span>Your little business booster</small></div><button id="mayaMinimize" type="button" aria-label="Minimize Maya">−</button><button id="mayaClose" type="button" aria-label="Close Maya">×</button></header>
-  <div class="maya-messages" id="mayaMessages" aria-live="polite"><div class="maya-msg bot">Psst! 🌸 Running a business is already a full-time adventure. Let an editor handle the video chaos while you focus on the big stuff. What would you like to know?</div></div>
-  <div class="maya-quick" id="mayaQuick">
-    <button type="button" data-question="hire">✨ Why hire a video editor?</button>
-    <button type="button" data-question="return">📈 Can editing bring better returns?</button>
-    <button type="button" data-question="experience">🎯 Experienced editor vs beginner?</button>
-    <button type="button" data-question="time">⏳ How much time can I save?</button>
-    <button type="button" data-question="consistency">📅 How do I stay consistent?</button>
-    <button type="button" data-question="quality">💎 Why does editing quality matter?</button>
-    <button type="button" data-question="podcast">🎙️ Need help with podcast videos?</button>
-    <button type="button" data-question="shorts">📱 Can you turn long videos into reels?</button>
-    <button type="button" data-question="business">🧠 Let me focus on my business</button>
-    <button type="button" data-question="ugc">🌷 Do you create UGC videos?</button>
-    <button type="button" data-question="process">🪄 How does the process work?</button>
-    <button type="button" data-question="brand">🤝 Can editing help my brand?</button>
-    <button type="button" data-question="scale">🚀 How can I scale my content?</button>
-    <button type="button" data-question="podvel">👋 Why work with Podvel?</button>
-    <button type="button" data-question="services">🎬 What can Podvel edit?</button>
-  </div>
+<section class="section services" id="services"><div class="heading"><div><small>WHAT I DO</small><h2>Creator work &amp; <em>editing.</em></h2></div><p>I create original content and provide editing support to creators, channels and brands.</p></div><div class="service-grid"><article class="reveal"><div class="service-icon">⌁</div><h3>Tech Content</h3><p>Gadgets, tech, apps and tools shared through practical creator-led videos.</p></article><article class="reveal"><div class="service-icon">◉</div><h3>UGC Videos</h3><p>Concept, setup, recording and editing handled by me from start to finish.</p></article><article class="reveal"><div class="service-icon">▣</div><h3>Podcast Editing</h3><p>Full podcast edits, highlights, clips and trailers for creators and shows.</p></article><article class="reveal"><div class="service-icon">▶</div><h3>YouTube &amp; Mini TV Shows</h3><p>Long-form videos, episodic formats and mini-show edits.</p></article><article class="reveal"><div class="service-icon">✳</div><h3>Reels &amp; TikTok</h3><p>Short-form edits for Instagram, TikTok and other social platforms.</p></article></div></section>
+<section class="section" id="work"><div class="heading"><div><small>SELECTED WORK</small><h2>Made to <em>connect.</em></h2></div><p>A selection of short-form edits and podcast post-production work.</p></div>
+<div class="work-block"><div class="rowhead"><h3>Podcast Repurposing</h3><small>BEFORE / AFTER</small></div><p class="desc">See how a long-form podcast moment can be reshaped into a focused short-form clip.</p><div class="compare-grid" id="repurposeGrid"></div></div><div class="work-block trailer-work"><div class="rowhead"><h3>Podcast Trailers</h3><small>HIGHLIGHTS &amp; PROMOS</small></div><p class="desc">A couple of podcast trailers edited to build interest and bring the conversation to life.</p><div class="trailer-grid" id="podcastTrailersGrid"></div></div><div class="video-grid trailer-shorts-grid" id="trailerShortsGrid" aria-label="More short-form videos"></div><section class="section story"><div class="heading"><div><small>NOT JUST EDITING</small><h2>Every cut has a <em>reason.</em></h2></div></div>
+<div class="story-layout">
+<p class="story-copy">Good post-production is more than transitions and effects. It’s about finding the <strong>story inside the footage</strong>, knowing what to keep, what to remove, and how to make every moment feel intentional. Whether I’m creating tech content or editing for a client, I focus on the same things: a clear idea, strong pacing and a story that feels worth watching.</p>
+</div></section>
+<div class="work-block"><div class="rowhead"><h3>Short-form Videos</h3><small>VIDEO EDITS</small></div><p class="desc">A few vertical edits across different styles and formats.</p><div class="video-grid" id="shortsGrid"></div></div><section class="section tech-section" id="workflow"><div class="heading"><div><small>ALWAYS EXPLORING</small><h2>Better tools. <em>Better workflow.</em></h2></div></div><p class="tech-intro">New tools and ideas show up every day. I keep exploring, testing and using the ones that genuinely improve the creative process, so I can deliver thoughtful, high-quality work in less time without cutting corners.</p><div class="tool-cloud" aria-label="Tools in my workflow"><div class="tool-chip"><span class="tool-mark">✳</span>Claude</div><div class="tool-chip"><span class="tool-mark">✦</span>Gemini</div><div class="tool-chip"><span class="tool-mark">◎</span>ChatGPT</div><div class="tool-chip"><span class="tool-mark">◈</span>Runway</div><div class="tool-chip"><span class="tool-mark">✧</span>ElevenLabs</div><div class="tool-chip"><span class="tool-mark">Pr</span>Premiere Pro</div><div class="tool-chip"><span class="tool-mark">Ae</span>After Effects</div></div></section>
 </section>
+
+<section class="section about" id="about"><div class="about-copy"><small>ABOUT ME</small><h2>Behind the <em>camera &amp; edits.</em></h2><img class="about-avatar" src="assets/images/my%20face.png" alt="Suraj" loading="lazy"><p class="intro"><strong style="font-weight:800">Suraj Badgujar</strong></p><p>I edit videos, clean up podcasts and make tech and UGC content. I take messy raw footage and figure out what the story actually is. I also try new tools and random ideas. Some work, some go straight to the bin. I handle the whole thing, from planning and shooting to the final edit. The goal is simple: people should want to keep watching.</p></div></section>
+<section class="section contact" id="contact"><small>HAVE A PROJECT IN MIND?</small><h2>Let's make something <em>worth watching.</em></h2><p class="contact-copy">Need help with your podcast, YouTube channel, mini show, Instagram Reels or TikTok? Let's talk.</p><div class="contact-actions"><a class="button" href="mailto:surajbgujar@gmail.com">Email us ↗</a><a class="button secondary" href="https://wa.me/918779080800" target="_blank" rel="noopener">WhatsApp ↗</a><a class="button secondary" href="https://www.linkedin.com/in/surajbgujar/" target="_blank" rel="noopener">LinkedIn ↗</a></div><p class="contact-email">Or write directly to <a href="mailto:surajbgujar@gmail.com">surajbgujar@gmail.com</a></p><p class="contact-phone">WhatsApp: <a href="https://wa.me/918779080800">+91 87790 80800</a></p></section></main><footer class="footer"><a class="brand" href="#home">PODVEL<span>.</span></a><span>© <i id="year"></i> Podvel. All rights reserved.</span><a href="#home">Back to top ↑</a></footer>
+
+
 
 <script>
 const projects={shorts:["assets/videos/reel%201.mp4", "assets/videos/reel%202.mp4", "assets/videos/reel%203.mp4", "assets/videos/reel%204.mp4"],podcast:["assets/videos/podcast%20trailer%201.mp4", "assets/videos/podcast%20trailer%202.mp4"],repurpose:[{"label": "BEFORE", "video": "assets/videos/podcast%20before.mp4"}, {"label": "AFTER", "video": "assets/videos/podcast%20after.mp4"}],clients:[["AI Ankit", "assets/images/ai%20ankit.jpg"], ["Gen She", "assets/images/gen%20she.jpg"], ["Sushasan Podcast", "assets/images/sushasan.jpg"], ["TIGP", "assets/images/tigp.jpg"], ["The Bookholics", "assets/images/bookholics.jpg"], ["The Daily Lawyer", "assets/images/the%20daily%20lawyer.jpg"], ["The Neon Show", "assets/images/neon%20show.jpg"]]};
@@ -577,108 +573,9 @@ projects.repurpose.forEach(x=>{
   c.append(l,b);$('repurposeGrid').append(c);
 });
 projects.clients.forEach(x=>{const c=document.createElement('div');c.className='client-logo';const im=document.createElement('img');im.src=x[1];im.alt=x[0];im.loading='lazy';const n=document.createElement('span');n.textContent=x[0];c.append(im,n);$('clientsGrid').append(c)});
+const more=document.createElement('div');more.className='client-logo client-more';more.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.2.8 3.5 2.8 3.5 5.5"/></svg><span>Many more</span>';$('clientsGrid').append(more);
 const root=document.documentElement,t=$('themeToggle');function theme(x){root.dataset.theme=x;t.textContent=x==='dark'?'☼':'☾';t.setAttribute('aria-label',x==='dark'?'Switch to light mode':'Switch to dark mode');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=x==='dark'?'#111827':'#f4f5f7'}theme('dark');t.addEventListener('click',()=>theme(root.dataset.theme==='dark'?'light':'dark'));
 ;$('menuToggle').addEventListener('click',()=>{const open=$('nav').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open));});$('nav').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>$('nav').classList.remove('open')));$('year').textContent='2027';const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
-// Maya: playful, button-led website guide. Visitors choose from scripted prompts only.
-const mayaPanel=$('mayaPanel'),mayaLauncher=$('mayaLauncher'),mayaMessages=$('mayaMessages'),mayaQuick=$('mayaQuick'),mayaBackdrop=$('mayaBackdrop');
-let mayaSavedScroll=0;
-function mayaOpen(){
- if(mayaPanel.classList.contains('open'))return;
- mayaSavedScroll=window.scrollY||window.pageYOffset||document.documentElement.scrollTop||0;
- document.body.classList.add('maya-open');
- document.body.style.position='fixed';document.body.style.top=`-${mayaSavedScroll}px`;document.body.style.left='0';document.body.style.right='0';document.body.style.width='100%';
- mayaBackdrop.classList.add('open');mayaBackdrop.setAttribute('aria-hidden','false');mayaPanel.classList.add('open');mayaPanel.setAttribute('aria-hidden','false');mayaLauncher.setAttribute('aria-expanded','true');
-}
-function mayaClose(){
- if(!mayaPanel.classList.contains('open'))return;
- mayaPanel.classList.remove('open');mayaPanel.setAttribute('aria-hidden','true');mayaBackdrop.classList.remove('open');mayaBackdrop.setAttribute('aria-hidden','true');mayaLauncher.setAttribute('aria-expanded','false');
- document.body.classList.remove('maya-open');document.body.style.position='';document.body.style.top='';document.body.style.left='';document.body.style.right='';document.body.style.width='';
- window.scrollTo({top:mayaSavedScroll,left:0,behavior:'instant'});
- requestAnimationFrame(()=>window.scrollTo({top:mayaSavedScroll,left:0,behavior:'instant'}));
-}
-function mayaAdd(text,who='bot'){const wrap=document.createElement('div');wrap.className='maya-msg '+who;wrap.textContent=text;mayaMessages.append(wrap);mayaMessages.scrollTop=mayaMessages.scrollHeight;return wrap}
-const mayaAnswers={
- hire:[
-  'Because your time is worth more than spending every evening nudging clips on a timeline. A good editor turns your raw footage into clear, engaging videos while you focus on customers, ideas and growth. ✨',
-  'Think of an editor as the person who takes video production off your plate. You bring the ideas and expertise; your editor shapes them into content people can actually watch. More focus for you, less editing chaos. 🌸',
-  'Hiring an editor gives your content a dedicated pair of hands and your business owner brain some breathing room. Instead of doing every task yourself, you can spend more time on the work that moves your business forward. 💗'
- ],
- return:[
-  'Editing is an investment in how well your ideas reach people. Stronger storytelling, clearer pacing and consistent publishing can help your content earn more attention and trust. It cannot promise sales, but it can give good ideas a much better chance. 📈',
-  'A polished video can keep viewers watching, explain your offer clearly and make your brand feel more credible. If that helps you attract even one valuable customer, the editing investment may have paid for itself. The goal is business value, not fancy transitions. ✨',
-  'Think beyond the editing invoice. Your return can be time saved, more consistent content and a stronger impression with potential customers. Results depend on the offer and strategy too, but quality content gives those efforts something solid to work with. 🌷'
- ],
- experience:[
-  'A lower quote can look tempting, but experience often shows up in the decisions you do not notice: what to cut, where to build momentum, how to keep the message clear and how to avoid endless revisions. Four years of editing experience means Podvel has had time to learn those details. 🎯',
-  'A beginner may be great for a simple first project. But when deadlines, brand consistency and storytelling matter, an experienced editor can bring a smoother process and fewer avoidable mistakes. You are paying for judgement as much as software skills.',
-  'The difference is not just who knows the shortcuts. It is who understands the objective, spots weak moments and makes the video work harder. Podvel brings 4 years of editing experience, so the goal is more than simply joining clips together. ✨'
- ],
- time:[
-  'Editing takes more than the final export: sorting footage, finding the story, adding captions, sound, revisions and exports. Handing that workflow to an editor gives those hours back to your business. Your calendar deserves a little kindness. ⏳',
-  'You can use the time you save to serve clients, plan campaigns or record the next batch of content. The exact hours depend on the project, but you no longer have to carry the whole editing process yourself. 🌸',
-  'Imagine finishing a recording session and moving straight to your next priority instead of opening an editing timeline. That is the practical win: less production backlog and more time for the work only you can do.'
- ],
- consistency:[
-  'Consistency gets easier when editing is not competing with every other task on your to-do list. Plan a batch of videos, share the footage and let an editor help keep the publishing pipeline moving. 📅',
-  'A repeatable editing workflow helps turn content from a once-in-a-while task into a regular habit. You focus on ideas and recording; your editor helps get each video ready to publish. Small system, big relief. ✨',
-  'The secret is not working every night. It is having a process: plan, record in batches, edit, review and schedule. A reliable editor can take a major chunk of that process off your hands.'
- ],
- quality:[
-  'People notice when a video is easy to follow. Clean audio, purposeful cuts, readable captions and good pacing help your message land without distracting viewers. Quality is not decoration; it helps communication. 💎',
-  'A strong edit respects the viewer’s time. It removes the slow bits, keeps the important moments and makes the message easier to understand. That can make your brand feel more considered and professional.',
-  'Good editing should not scream for attention. It should make the idea clearer, the story smoother and the viewing experience better. That is the kind of quality worth investing in. ✨'
- ],
- podcast:[
-  'Absolutely! Podvel works on full podcast edits, highlight clips, trailers and short-form cutdowns. One conversation can become several useful pieces of content instead of living in one long video. 🎙️',
-  'From cleaning up the episode to finding the strongest moments for clips, podcast post-production can help your conversations reach people in more formats. Less good content left hiding in the archive!',
-  'Your podcast has more than one life. Full episodes, teasers, highlights and vertical clips can all come from the same recording. Podvel can help shape those formats for your channels. 🌷'
- ],
- shorts:[
-  'Yes! A long video can be reshaped into focused vertical clips for Reels, Shorts and TikTok. The trick is finding a complete, interesting moment, not just cropping the frame and hoping for magic. 📱',
-  'One recording session can create several short-form opportunities. Podvel can identify strong moments, tighten the story and edit them into platform-ready vertical videos.',
-  'Long-form content is a treasure chest for short clips. With the right selection and pacing, your best ideas can reach people who may never watch the full episode. ✨'
- ],
- business:[
-  'You run the business. You should not have to be the strategist, salesperson, camera operator and full-time editor every day too. Let an editor handle the post-production so you can focus on customers and growth. 🧠',
-  'Your best hours are probably better spent building relationships, improving your offer and serving customers than trimming silence from a video. Delegate the editing; keep your attention on the business.',
-  'Give yourself fewer tabs to keep open. You bring the expertise and ideas, while an editor turns the footage into content. That is a much nicer division of labour. 🌸'
- ],
- ugc:[
-  'Yes! Podvel creates UGC-style videos and handles the concept, setup, recording and editing. The aim is natural, relatable product content that feels like it belongs in a real feed. 🌷',
-  'Need creator-style product videos? Podvel can take care of the idea, filming setup and final edit, so the content feels clear and engaging rather than like a stiff product catalogue.',
-  'UGC works best when it feels human. From planning the angle to recording and editing, Podvel can help turn a product story into a video people want to watch. 💗'
- ],
- process:[
-  'Start by sharing your footage, goal, references and deadline. Podvel shapes the story, edits the video, then handles the agreed review and revisions before delivering the final files. Clear brief in, polished video out. 🪄',
-  'First, align on what the video needs to achieve. Then share the footage and references. The edit is prepared, you review it, feedback is applied and the final version is delivered. No mysterious editing wizardry required. ✨',
-  'It is a simple collaboration: brief, footage, first edit, feedback and final delivery. A clear brief at the start helps the whole project move smoothly.'
- ],
- brand:[
-  'Consistent, well-made videos help people understand what your brand does and what makes it different. Editing cannot replace a good product or strategy, but it can help communicate both more clearly. 🤝',
-  'Your videos are often part of someone’s first impression of your brand. Thoughtful pacing, clear messaging and consistent presentation help that impression feel intentional.',
-  'A strong brand voice should carry through every video. An editor can help keep the look, pacing and message consistent while you focus on what the brand stands for. 🌸'
- ],
- scale:[
-  'Scaling content is about building a repeatable system, not simply posting more. Batch your ideas and recordings, then use an editing workflow to turn them into a steady stream of videos. 🚀',
-  'As your content grows, your time does not magically expand. Bringing in editing support helps you handle more videos without personally doing every post-production task.',
-  'Start with a content plan, record in batches and repurpose strong moments across formats. An editor helps turn that plan into finished videos while you keep the bigger picture moving.'
- ],
- podvel:[
-  'Podvel brings 4 years of video editing experience and works across podcasts, YouTube, mini shows and short-form content. He also creates tech and UGC content himself, so he understands both sides of the process. 👋',
-  'You get an editor who is also a creator. Podvel understands the work behind planning and recording content, not just what happens inside the editing software. That perspective helps keep the final video focused on its purpose. ✨',
-  'Podvel combines hands-on editing experience with his own content creation workflow. The focus is simple: understand the brief, respect the story and deliver videos that are worth watching. 🌷'
- ],
- services:[
-  'Podvel edits podcasts, YouTube videos, mini TV shows, Instagram Reels and TikTok videos. He also creates tech content and UGC videos, from concept and setup to the final edit. 🎬',
-  'Need long-form editing, podcast clips, trailers or vertical short-form videos? Those are all part of Podvel’s editing work. He also takes on tech and UGC content collaborations.',
-  'From a full podcast episode to a punchy Reel, Podvel helps creators and brands turn footage into finished content. Basically, your raw footage gets a thoughtful glow-up. ✨'
- ]
-};
-const mayaLabels={hire:'Why hire a video editor?',return:'Can editing bring better returns?',experience:'Experienced editor vs beginner?',time:'How much time can I save?',consistency:'How do I stay consistent?',quality:'Why does editing quality matter?',podcast:'Need help with podcast videos?',shorts:'Can you turn long videos into Reels?',business:'Let me focus on my business',ugc:'Do you create UGC videos?',process:'How does the process work?',brand:'Can editing help my brand?',scale:'How can I scale my content?',podvel:'Why work with Podvel?',services:'What can Podvel edit?'};
-const mayaLastAnswer={};let mayaBusy=false;
-function mayaChoose(key){if(mayaBusy)return;mayaBusy=true;mayaQuick.querySelectorAll('button').forEach(b=>b.disabled=true);mayaAdd(mayaLabels[key]||'Tell me more','user');const typing=document.createElement('div');typing.className='maya-msg bot maya-typing';typing.setAttribute('aria-label','Maya is thinking');typing.innerHTML='<i></i><i></i><i></i>';mayaMessages.append(typing);mayaMessages.scrollTop=mayaMessages.scrollHeight;window.setTimeout(()=>{typing.remove();const options=mayaAnswers[key]||mayaAnswers.business;let index=Math.floor(Math.random()*options.length);if(options.length>1&&index===mayaLastAnswer[key])index=(index+1)%options.length;mayaLastAnswer[key]=index;mayaAdd(options[index]);mayaQuick.querySelectorAll('button').forEach(b=>b.disabled=false);mayaBusy=false;mayaMessages.scrollTop=mayaMessages.scrollHeight},2000)}
-mayaLauncher.addEventListener('click',()=>mayaPanel.classList.contains('open')?mayaClose():mayaOpen());mayaBackdrop.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();mayaClose()});$('mayaClose').addEventListener('click',mayaClose);$('mayaMinimize').addEventListener('click',mayaClose);document.addEventListener('keydown',e=>{if(e.key==='Escape')mayaClose()});
-mayaQuick.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>mayaChoose(b.dataset.question)));
 })();</script>
 <style id="podvel-circular-mask-effects">
   #podvel-effects-layer{
@@ -878,24 +775,6 @@ mayaQuick.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>m
 </script>
 
 
-<script id="podvel-tool-chip-click-zoom">
-(function(){
-  const chips=document.querySelectorAll('.tech-section .tool-chip');
-  chips.forEach(chip=>{
-    chip.setAttribute('tabindex','0');
-    chip.setAttribute('role','button');
-    let timer=null;
-    function zoom(){
-      chip.classList.add('is-zoomed');
-      if(timer)clearTimeout(timer);
-      timer=setTimeout(()=>chip.classList.remove('is-zoomed'),260);
-    }
-    chip.addEventListener('click',zoom);
-    chip.addEventListener('keydown',e=>{
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom();}
-    });
-  });
-})();
-</script>
+
 
 </body></html>
