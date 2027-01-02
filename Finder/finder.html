@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Podvel Finder</title>
+<style>
+:root{color-scheme:light;--bg:#f4f8f7;--card:#fff;--line:#d7e1de;--text:#0f1a17;--muted:#5b6864;--accent:#137752;--on:#fff}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1114;--card:#121a1d;--line:#253034;--text:#eef3f1;--muted:#8d9c98;--accent:#63d39b;--on:#07130e}
+html{scrollbar-color:var(--line) var(--bg)}
+body{margin:0 auto;max-width:980px;padding:20px 16px;background:var(--bg);color:var(--text);font:14px/1.5 "DM Sans",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+h1{font-size:24px;margin:0}h1 span{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+input,select,button,.btn{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+input[type=text],input[type=password]{flex:1;min-width:180px}
+button,.btn{cursor:pointer;text-decoration:none;font-weight:700}
+button.on,.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.tabs{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.tabs button{border:0;border-radius:999px;padding:8px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.card img{width:48px;height:48px;border-radius:50%}.info{flex:1;min-width:180px}.info small,#msg{color:var(--muted);display:block}
+</style>
+</head>
+<body>
+<header><h1>PODVEL<span>.</span></h1><button id="theme" aria-label="Switch theme">☼</button></header>
+<div class="row"><input id="key" type="password" placeholder="YouTube API key (saved only in this browser)"></div>
+<div class="row">
+<select id="country"><option value="IN">India</option><option value="AE">UAE</option><option value="US">USA</option><option value="GB">UK</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="SG">Singapore</option></select>
+<input id="niche" type="text" placeholder="Niche (optional): law, finance, startup, health">
+<select id="days"><option value="45">Active: 45 days</option><option value="90">Active: 90 days</option></select>
+<button class="primary" id="go">Search</button>
+</div>
+<div class="row">
+<div class="tabs"><button data-tab="results" class="on">Results</button><button data-tab="short">Shortlist</button><button data-tab="done">Contacted</button></div>
+<button id="export">Backup</button><label class="btn">Restore<input id="import" type="file" accept=".json" hidden></label>
+</div>
+<div id="msg"></div>
+<div id="list"></div>
+<button id="more" hidden>Load more</button>
+<script>
+const $=id=>document.getElementById(id), STORE='podvelFinder';
+let saved={}; try{saved=JSON.parse(localStorage.getItem(STORE))||{}}catch(e){}
+let results=[], tab='results', token='';
+try{$('key').value=localStorage.getItem(STORE+'Key')||''}catch(e){}
+const NAME=/pod|पॉडकास्ट/i;
+
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(saved))}catch(e){$('msg').textContent='Could not save in this browser. Take a Backup.'}}
+async function api(path,params){
+  const r=await fetch('https://www.googleapis.com/youtube/v3/'+path+'?'+new URLSearchParams({...params,key:$('key').value.trim()}));
+  const j=await r.json();
+  if(!r.ok) throw new Error(j.error?.message||r.status);
+  return j;
+}
+async function search(next){
+  if(!$('key').value.trim()){$('msg').textContent='Add your API key first.';return}
+  try{localStorage.setItem(STORE+'Key',$('key').value.trim())}catch(e){}
+  $('go').disabled=$('more').disabled=true; $('msg').textContent='Searching…';
+  if(!next){results=[];token=''}
+  try{
+    const country=$('country').value, limit=Date.now()-$('days').value*864e5;
+    const s=await api('search',{part:'snippet',type:'channel',q:($('niche').value+' podcast').trim(),regionCode:country,maxResults:50,...(next&&token?{pageToken:token}:{})});
+    token=s.nextPageToken||'';
+    const ids=s.items.map(i=>i.id.channelId);
+    const c=ids.length?await api('channels',{part:'snippet,statistics,contentDetails',id:ids.join(','),maxResults:50}):{items:[]};
+    const match=(c.items||[]).filter(x=>x.snippet.country===country&&NAME.test(x.snippet.title));
+    const checked=await Promise.all(match.map(async x=>{
+      try{
+        const p=await api('playlistItems',{part:'contentDetails',playlistId:x.contentDetails.relatedPlaylists.uploads,maxResults:1});
+        const last=p.items?.[0]?.contentDetails.videoPublishedAt;
+        if(!last||new Date(last)<limit) return null;
+        return {id:x.id,name:x.snippet.title,img:x.snippet.thumbnails.default.url,subs:x.statistics.hiddenSubscriberCount?null:+x.statistics.subscriberCount,last:last.slice(0,10)};
+      }catch(e){return null}
+    }));
+    checked.forEach(x=>{if(x&&!results.some(r=>r.id===x.id))results.push(x)});
+    $('msg').textContent='';
+  }catch(e){$('msg').textContent='Error: '+e.message}
+  $('go').disabled=$('more').disabled=false; render();
+}
+function mark(item,status){
+  if(status) saved[item.id]={...item,status}; else delete saved[item.id];
+  persist(); render();
+}
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function render(){
+  const items=tab==='results'?results.filter(r=>saved[r.id]?.status!=='done'):Object.values(saved).filter(x=>x.status===tab);
+  $('list').replaceChildren(...items.map(x=>{
+    const card=el('div','','card'), img=el('img'), info=el('div','','info'), link=el('a','YouTube','btn');
+    img.src=x.img; img.alt='';
+    info.append(el('b',x.name),el('small',(x.subs===null?'Subscribers hidden':x.subs.toLocaleString('en-IN')+' subscribers')+', last upload '+x.last));
+    link.href='https://www.youtube.com/channel/'+encodeURIComponent(x.id); link.target='_blank'; link.rel='noopener';
+    card.append(img,info,link);
+    const status=saved[x.id]?.status;
+    const short=el('button',status==='short'?'Saved ✓':'Shortlist',status==='short'?'on':'');
+    short.onclick=()=>mark(x,status==='short'?null:'short');
+    const done=el('button',status==='done'?'Undo contacted':'Contacted');
+    done.onclick=()=>mark(x,status==='done'?null:'done');
+    if(status!=='done') card.append(short);
+    card.append(done);
+    return card;
+  }));
+  if(!items.length&&!$('msg').textContent) $('list').textContent=tab==='results'?'No channels to show. Search, load more or try another niche.':'Nothing here yet.';
+  $('more').hidden=!(tab==='results'&&token);
+}
+function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☼':'☾';try{localStorage.setItem(STORE+'Theme',t)}catch(e){}}
+let t0='dark';try{t0=localStorage.getItem(STORE+'Theme')||'dark'}catch(e){}theme(t0);
+$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('go').onclick=()=>search(false);
+$('more').onclick=()=>search(true);
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+  tab=b.dataset.tab; document.querySelectorAll('[data-tab]').forEach(o=>o.classList.toggle('on',o===b)); render();
+});
+$('export').onclick=()=>{
+  const a=el('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(saved)],{type:'application/json'})); a.download='podvel-finder-backup.json'; a.click();
+};
+$('import').onchange=async e=>{
+  try{Object.assign(saved,JSON.parse(await e.target.files[0].text()));persist();render()}catch(err){$('msg').textContent='That backup file could not be read.'}
+};
+</script>
+</body>
+</html>
